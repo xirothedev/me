@@ -11,6 +11,22 @@ export const siteConfig = {
     linkedin: 'https://www.linkedin.com/in/xirothedev/',
   },
   jobTitle: 'AI Driven Software Engineer',
+  knowsAbout: [
+    'AI Driven Software Engineer',
+    'Tax management SaaS',
+    'OCR extraction',
+    'document retrieval',
+    'Government e-services',
+    'Marketplace and tournaments',
+    'refund decision service',
+    'Clinical document retrieval',
+    'Zalo MiniApp',
+  ],
+  location: {
+    locality: 'Ho Chi Minh City',
+    country: 'VN',
+    countryName: 'Vietnam',
+  },
   worksFor: 'The Resonance Team',
   alumniOf: 'International University, Vietnam National University HCMC',
   credit: {

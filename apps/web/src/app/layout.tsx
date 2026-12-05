@@ -1,46 +1,32 @@
 import type { Metadata, Viewport } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Link from 'next/link';
 import { siteConfig } from '@/lib/site-config';
+import { buildOrganizationSchema, buildPersonSchema, siteTitle } from '@/lib/structured-data';
 import './globals.css';
 
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  image: `${siteConfig.url}${siteConfig.avatar}`,
-  description: siteConfig.description,
-  email: siteConfig.email,
-  jobTitle: siteConfig.jobTitle,
-  worksFor: {
-    '@type': 'Organization',
-    name: siteConfig.worksFor,
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: siteConfig.alumniOf,
-  },
-  sameAs: Object.values(siteConfig.socials),
-};
+const person = buildPersonSchema();
+const organization = buildOrganizationSchema();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: siteTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [...siteConfig.knowsAbout],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    title: siteConfig.name,
+    title: siteTitle,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.name,
+    title: siteTitle,
     description: siteConfig.description,
     creator: siteConfig.handle,
   },
@@ -83,13 +69,39 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                 </a>{' '}
                 {siteConfig.credit.suffix}.
               </p>
-              <p>© 2026 {siteConfig.name}.</p>
+              <p>
+                © 2026 {siteConfig.name}.{' '}
+                <Link
+                  href="/about"
+                  className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
+                >
+                  About
+                </Link>{' '}
+                ·{' '}
+                <Link
+                  href="/contact"
+                  className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
+                >
+                  Contact
+                </Link>{' '}
+                ·{' '}
+                <Link
+                  href="/privacy"
+                  className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
+                >
+                  Privacy
+                </Link>
+              </p>
             </div>
           </footer>
         </div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
         />
         {process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_GA_ID ? (
           <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />

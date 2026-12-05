@@ -28,6 +28,9 @@ import CodeReview, { meta as codeReviewMeta } from '@content/blogs/code-review.m
 import Prisma, { meta as prismaMeta } from '@content/blogs/prisma-7.mdx';
 import ResonanceTeam, { meta as resonanceTeamMeta } from '@content/blogs/the-resonance-team.mdx';
 import Hospital, { meta as hospitalMeta } from '@content/pages/hospital.mdx';
+import About, { meta as aboutMeta } from '@content/pages/about.mdx';
+import Contact, { meta as contactMeta } from '@content/pages/contact.mdx';
+import Privacy, { meta as privacyMeta } from '@content/pages/privacy.mdx';
 import { contentMetaSchema, type ContentMeta } from './schema';
 
 export interface PageEntry {
@@ -90,6 +93,9 @@ const SOURCES: PageSource[] = [
     Content: ResonanceTeam,
   },
   { slug: 'hospital', meta: hospitalMeta, Content: Hospital },
+  { slug: 'about', meta: aboutMeta, Content: About },
+  { slug: 'contact', meta: contactMeta, Content: Contact },
+  { slug: 'privacy', meta: privacyMeta, Content: Privacy },
 ];
 
 function parsePageEntry(source: PageSource): PageEntry {
