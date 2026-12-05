@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: Boolean(process.env.CI),
   },
   experimental: {
+    goRoutes: true,
     optimizePackageImports: ['lucide-react', 'shiki', 'date-fns'],
     turbopackRustReactCompiler: true,
     turbopackFileSystemCacheForBuild: !process.env.CI,

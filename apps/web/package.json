@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --experimental-new-server",
     "hero:build": "bash scripts/build-hero.sh",
     "og:build": "bash scripts/build-og.sh",
     "favicon:build": "bash scripts/build-favicon.sh",
@@ -19,11 +19,11 @@
     "@date-fns/tz": "^1.5.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
-    "@next/mdx": "^16.4.6",
-    "@next/third-parties": "^16.4.6",
+    "@next/mdx": "16.5.0",
+    "@next/third-parties": "16.5.0",
     "@repo/ui": "*",
     "date-fns": "^4.4.0",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"
