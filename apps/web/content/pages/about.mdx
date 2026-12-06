@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/site-config';
+
 export const meta = {
   title: 'About',
   description:
@@ -5,7 +7,7 @@ export const meta = {
   kind: 'page',
 };
 
-Lê Thành Trung (known online as @xirothedev) is an AI Driven Software Engineer and the technical lead at [The Resonance Team](https://github.com/The-Resonance-Team). He is based in Ho Chi Minh City, Vietnam, grew up in Nha Trang, and is studying computer science at International University, Vietnam National University HCMC, finishing his B.S. there in 2029.
+Lê Thành Trung (known online as @xirothedev) is an AI Driven Software Engineer and the technical lead at <a href={siteConfig.worksForUrl}>The Resonance Team</a>. He is based in Ho Chi Minh City, Vietnam, grew up in Nha Trang, and is studying computer science at International University, Vietnam National University HCMC, finishing his B.S. there in 2029.
 
 <Heading id="the-work" level={2}>
   {'The work'}
@@ -17,7 +19,7 @@ He builds and ships production platforms where a failed document or a wrong stat
   {'How he works'}
 </Heading>
 
-The bar is production, not the demo. He cares about the missing index, the retry that loops, the error message that says nothing, and the dashboard nobody reads until the page is down. A repository should read like a product: domain verbs at the surface, one obvious place to change each rule, and guidance an agent can follow. That is why he also maintains [Agent Skills](https://github.com/xirothedev/agent-skills), a set of NestJS rules for coding agents, and [opencode-office-plugin](https://github.com/xirothedev/opencode-office-plugin), which lets an agent work with Word, Excel, and PowerPoint files through real document tooling instead of pretending they are plain text.
+The bar is production, not the demo. He cares about the missing index, the retry that loops, the error message that says nothing, and the dashboard nobody reads until the page is down. A repository should read like a product: domain verbs at the surface, one obvious place to change each rule, and guidance an agent can follow. That is why he also maintains <a href={`${siteConfig.socials.github}/agent-skills`}>Agent Skills</a>, a set of NestJS rules for coding agents, and <a href={`${siteConfig.socials.github}/opencode-office-plugin`}>opencode-office-plugin</a>, which lets an agent work with Word, Excel, and PowerPoint files through real document tooling instead of pretending they are plain text.
 
 He writes notes and blogs about the parts of the job that demos skip: shipping AI features such as OCR and document retrieval, refund and review queues, migrations, and keeping a platform alive through its first year in production.
 
@@ -25,4 +27,4 @@ He writes notes and blogs about the parts of the job that demos skip: shipping A
   {'Working with him'}
 </Heading>
 
-He is open to remote software engineering roles and contract engagements where the product has real users and the team ships. The [contact page](/contact) lists the best way to reach him, and the [privacy page](/privacy) explains how this site handles visitor data. The fastest summary of services and selected work is the [site index for agents](https://xirothedev.resonance.io.vn/llms.txt).
+He is open to remote software engineering roles and contract engagements where the product has real users and the team ships. The [contact page](/contact) lists the best way to reach him, and the [privacy page](/privacy) explains how this site handles visitor data. The fastest summary of services and selected work is the <a href={`${siteConfig.url}/llms.txt`}>site index for agents</a>.

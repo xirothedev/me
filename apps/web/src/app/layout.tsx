@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Link from 'next/link';
@@ -70,27 +71,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                 {siteConfig.credit.suffix}.
               </p>
               <p>
-                © 2026 {siteConfig.name}.{' '}
-                <Link
-                  href="/about"
-                  className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
-                >
-                  About
-                </Link>{' '}
-                ·{' '}
-                <Link
-                  href="/contact"
-                  className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
-                >
-                  Contact
-                </Link>{' '}
-                ·{' '}
-                <Link
-                  href="/privacy"
-                  className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
-                >
-                  Privacy
-                </Link>
+                © 2026 {siteConfig.name}.
+                {siteConfig.trustPages.map((page, index) => (
+                  <Fragment key={page.path}>
+                    {' '}
+                    {index > 0 ? '· ' : null}
+                    <Link
+                      href={page.path}
+                      className="decoration-ink-soft/30 hover:text-ink-muted underline decoration-1 underline-offset-[0.18em] transition-colors"
+                    >
+                      {page.label}
+                    </Link>
+                  </Fragment>
+                ))}
               </p>
             </div>
           </footer>

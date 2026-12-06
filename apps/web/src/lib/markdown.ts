@@ -1,4 +1,5 @@
 import { siteConfig } from './site-config';
+import { workEntriesData } from '../content/work-data';
 
 export const MARKDOWN_CONTENT_TYPE = 'text/markdown; charset=utf-8';
 
@@ -107,22 +108,30 @@ export function resolveMarkdownNegotiation(
   return isKnownPath(pathname) ? 'pass-through' : 'markdown-not-found';
 }
 
+function trustLinksLine(url: string): string {
+  return siteConfig.trustPages.map((page) => `[${page.label}](${url}${page.path})`).join(' · ');
+}
+
+export function absoluteHref(url: string, href: string): string {
+  return href.startsWith('http') ? href : `${url}${href}`;
+}
+
 export function homeMarkdown(): string {
   const { url } = siteConfig;
+  const selectedWork = workEntriesData
+    .map(
+      (entry) =>
+        `- [${entry.name}](${absoluteHref(url, entry.href)}): ${entry.kind}. ${entry.summary}`,
+    )
+    .join('\n');
   return `# ${siteConfig.name} (${siteConfig.handle})
 
-> ${siteConfig.jobTitle}. Technical lead at The Resonance Team.
+> ${siteConfig.jobTitle}. Technical lead at ${siteConfig.worksFor}.
 > Canonical site: ${url}
 
-I'm Trung, an AI Driven Software Engineer and technical lead at [The Resonance
-Team](https://github.com/The-Resonance-Team). I build tax, marketplace, and
-government platforms, and I ship the AI inside them: OCR for receipts and
-invoices, a refund decision service, and document retrieval for a provincial
-hospital.
+${siteConfig.summary}
 
-I study computer science at International University in Ho Chi Minh City. I
-write about the parts of production that demos skip. I'm open to remote roles
-where I can own a service through its first year in production.
+${siteConfig.availability} The fastest way to reach me is [email](mailto:${siteConfig.email}).
 
 ## When to use this
 
@@ -140,18 +149,7 @@ Markdown, send an 'Accept: text/markdown' header.
 
 ## Selected work
 
-- [TaxEasy](${url}/work/taxeasy): Tax management SaaS. Receipt and invoice
-  ingestion, OCR extraction, anomaly detection, and observability for tax
-  agents.
-- [Ecopick](${url}/work/ecopick): Marketplace and tournaments platform with
-  lifecycle-driven rentals, listings, inspections, and refunds.
-- [XaDaoXa](${url}/work/xadaoxa): Government e-services. A Zalo MiniApp for
-  citizens and a staff CMS for commune officials.
-- [Hospital AI Assistant](${url}/hospital): Clinical document retrieval.
-  Local models and self-hosted RAGFlow inside a provincial hospital network.
-- [OpenCode Office Plugin](https://github.com/xirothedev/opencode-office-plugin):
-  Draft-first Office document automation for OpenCode (DOCX, XLSX, PPTX, PDF,
-  images) through one safe tool.
+${selectedWork}
 
 ## Contact
 
@@ -165,7 +163,7 @@ Markdown, send an 'Accept: text/markdown' header.
 
 - [llms.txt](${url}/llms.txt)
 - [Sitemap](${url}/sitemap.xml)
-- [About](${url}/about) · [Contact](${url}/contact) · [Privacy](${url}/privacy)
+- ${trustLinksLine(url)}
 `;
 }
 
@@ -196,6 +194,6 @@ incorrect. No page exists at this path.
 - [Home](${url}/)
 - [llms.txt — site index for agents](${url}/llms.txt)
 - [Sitemap](${url}/sitemap.xml)
-- [About](${url}/about) · [Contact](${url}/contact) · [Privacy](${url}/privacy)
+- ${trustLinksLine(url)}
 `;
 }

@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/site-config';
+
 export const meta = {
   title: 'Contact',
   description:
@@ -5,7 +7,7 @@ export const meta = {
   kind: 'page',
 };
 
-The reliable way to reach Lê Thành Trung is email: [lethanhtrung.trungle@gmail.com](mailto:lethanhtrung.trungle@gmail.com). He is based in Ho Chi Minh City, Vietnam, and works remotely with teams whose users are real and whose team ships.
+The reliable way to reach Lê Thành Trung is email: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. He is based in Ho Chi Minh City, Vietnam, and works remotely with teams whose users are real and whose team ships.
 
 <Heading id="what-to-write-about" level={2}>
   {'What to write about'}
@@ -19,8 +21,8 @@ This site has no contact form, account system, or phone number. Email is not a n
   {'Elsewhere'}
 </Heading>
 
-- GitHub: [github.com/xirothedev](https://github.com/xirothedev), including [Agent Skills](https://github.com/xirothedev/agent-skills) and the [OpenCode Office Plugin](https://github.com/xirothedev/opencode-office-plugin)
-- X: [x.com/xirothedev](https://x.com/xirothedev)
-- LinkedIn: [linkedin.com/in/xirothedev](https://www.linkedin.com/in/xirothedev/)
+- GitHub: <a href={siteConfig.socials.github}>{siteConfig.socials.github.replace('https://', '')}</a>, including <a href={`${siteConfig.socials.github}/agent-skills`}>Agent Skills</a> and the <a href={`${siteConfig.socials.github}/opencode-office-plugin`}>OpenCode Office Plugin</a>
+- X: <a href={siteConfig.socials.x}>{siteConfig.socials.x.replace('https://', '')}</a>
+- LinkedIn: <a href={siteConfig.socials.linkedin}>{siteConfig.socials.linkedin.replace('https://', '')}</a>
 
 For background on the work itself, start with the [about page](/about) or the [case studies](/work/taxeasy) linked from the home page.

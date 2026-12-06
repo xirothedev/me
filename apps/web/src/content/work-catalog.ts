@@ -6,15 +6,12 @@ import OpenCodeOfficePlugin, {
   meta as openCodeOfficePluginMeta,
 } from '@content/work/opencode-office-plugin.mdx';
 import { contentMetaSchema, type ContentMeta } from './schema';
+import { getWorkPageData, workEntriesData } from './work-data';
 
 interface WorkPageSource {
   slug: string;
   meta: unknown;
   Content: ComponentType;
-  name: string;
-  kind: string;
-  summary: string;
-  status: string;
 }
 
 export interface WorkPageEntry {
@@ -51,64 +48,39 @@ export interface ExternalWorkListEntry extends WorkListEntryBase {
 export type WorkListEntry = WorkPageListEntry | InternalWorkListEntry | ExternalWorkListEntry;
 
 const PAGE_SOURCES: WorkPageSource[] = [
-  {
-    slug: 'taxeasy',
-    meta: taxEasyMeta,
-    Content: TaxEasy,
-    name: 'TaxEasy',
-    kind: 'Tax management SaaS',
-    summary:
-      'Receipt and invoice ingestion, OCR extraction, anomaly detection, and observability for tax agents.',
-    status: 'Private · 309 PRs merged',
-  },
-  {
-    slug: 'ecopick',
-    meta: ecopickMeta,
-    Content: Ecopick,
-    name: 'Ecopick',
-    kind: 'Marketplace and tournaments',
-    summary:
-      'A support assistant, product matcher, and refund gate on a state-machine marketplace engine.',
-    status: 'Private · 352 PRs merged',
-  },
-  {
-    slug: 'xadaoxa',
-    meta: xadaoxaMeta,
-    Content: XaDaoXa,
-    name: 'XaDaoXa',
-    kind: 'Government e-services',
-    summary: 'A Zalo MiniApp for citizens and a staff CMS for commune officials.',
-    status: 'Live for citizens · 203 PRs merged',
-  },
+  { slug: 'taxeasy', meta: taxEasyMeta, Content: TaxEasy },
+  { slug: 'ecopick', meta: ecopickMeta, Content: Ecopick },
+  { slug: 'xadaoxa', meta: xadaoxaMeta, Content: XaDaoXa },
   {
     slug: 'opencode-office-plugin',
     meta: openCodeOfficePluginMeta,
     Content: OpenCodeOfficePlugin,
-    name: 'OpenCode Office Plugin',
-    kind: 'OpenCode plugin',
-    summary:
-      'Draft-first Office document automation for OpenCode: read, edit, review, and convert DOCX, XLSX, PPTX, PDF, and images through one safe tool.',
-    status: 'Open source',
   },
 ];
 
 function parseWorkPage(source: WorkPageSource): WorkPageEntry {
+  const data = getWorkPageData(source.slug);
+  if (!data) {
+    throw new Error(
+      `Missing work data for slug "${source.slug}". Add it to src/content/work-data.ts.`,
+    );
+  }
   const meta = contentMetaSchema.parse(source.meta);
   const listEntry: WorkPageListEntry = {
     type: 'page',
-    name: source.name,
-    slug: source.slug,
-    kind: source.kind,
-    summary: source.summary,
-    status: source.status,
-    href: `/work/${source.slug}`,
+    name: data.name,
+    slug: data.slug,
+    kind: data.kind,
+    summary: data.summary,
+    status: data.status,
+    href: `/work/${data.slug}`,
   };
 
   return {
     slug: source.slug,
     meta,
     Content: source.Content,
-    status: source.status,
+    status: data.status,
     listEntry,
   };
 }
@@ -123,22 +95,31 @@ export function getWorkPage(slug: string): WorkPageEntry | undefined {
   return WORK_PAGES_BY_SLUG.get(slug);
 }
 
-export const workEntries: WorkListEntry[] = [
-  ...workPages.map((entry) => entry.listEntry),
-  {
-    type: 'internal',
-    name: 'Hospital AI Assistant',
-    kind: 'Clinical document retrieval',
-    summary: 'Local models and self-hosted RAGFlow inside a provincial hospital network.',
-    status: 'In pilot · Case study',
-    href: '/hospital',
-  },
-  {
+export const workEntries: WorkListEntry[] = workEntriesData.map((entry) => {
+  const base = {
+    name: entry.name,
+    kind: entry.kind,
+    summary: entry.summary,
+    status: entry.status,
+  };
+  if (entry.href.startsWith('/work/')) {
+    return {
+      ...base,
+      type: 'page',
+      slug: entry.href.slice('/work/'.length),
+      href: entry.href as `/work/${string}`,
+    } satisfies WorkPageListEntry;
+  }
+  if (entry.href.startsWith('/')) {
+    return {
+      ...base,
+      type: 'internal',
+      href: entry.href,
+    } satisfies InternalWorkListEntry;
+  }
+  return {
+    ...base,
     type: 'external',
-    name: 'Agent Skills',
-    kind: 'Open source',
-    summary: 'NestJS rules for security, validation, architecture, and testing.',
-    status: 'Open source',
-    href: 'https://github.com/xirothedev/agent-skills',
-  },
-];
+    href: entry.href,
+  } satisfies ExternalWorkListEntry;
+});

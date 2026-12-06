@@ -1,3 +1,5 @@
+import { siteConfig } from '@/lib/site-config';
+
 export const meta = {
   title: 'Privacy',
   description:
@@ -19,7 +21,7 @@ When analytics is enabled in production, this site uses Google Analytics. Google
   {'Email correspondence'}
 </Heading>
 
-If you email [lethanhtrung.trungle@gmail.com](mailto:lethanhtrung.trungle@gmail.com), your address and message are used to read and reply to that correspondence and are kept in the mailbox where the reply happens. Email sent to this site is not added to a mailing list and is not sold or shared for marketing. Messages about roles and engagements may be kept so an ongoing conversation is not lost.
+If you email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>, your address and message are used to read and reply to that correspondence and are kept in the mailbox where the reply happens. Email sent to this site is not added to a mailing list and is not sold or shared for marketing. Messages about roles and engagements may be kept so an ongoing conversation is not lost.
 
 <Heading id="external-links" level={2}>
   {'External links'}
@@ -31,4 +33,4 @@ Pages on this site link to external services such as GitHub, X, and LinkedIn. Fo
   {'Questions'}
 </Heading>
 
-For questions about this page or about personal data in an email conversation with Lê Thành Trung, write to [lethanhtrung.trungle@gmail.com](mailto:lethanhtrung.trungle@gmail.com). If this page changes, the updated text will be published here at [/privacy](https://xirothedev.resonance.io.vn/privacy).
+For questions about this page or about personal data in an email conversation with Lê Thành Trung, write to <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. If this page changes, the updated text will be published here at <a href={`${siteConfig.url}/privacy`}>/privacy</a>.
