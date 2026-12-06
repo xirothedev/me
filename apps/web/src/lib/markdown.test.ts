@@ -9,6 +9,8 @@ import {
   notFoundMarkdown,
   resolveMarkdownNegotiation,
 } from './markdown';
+import { workEntriesData } from '../content/work-data';
+import { siteConfig } from './site-config';
 
 function registrySlugs(path: string): string[] {
   const source = readFileSync(join(import.meta.dir, path), 'utf8');
@@ -132,5 +134,27 @@ describe('KNOWN_PATHS', () => {
     ].sort();
     const actual: string[] = [...KNOWN_PATHS].sort();
     expect(actual).toEqual(expected);
+  });
+});
+
+describe('single source of truth drift guards', () => {
+  test('homeMarkdown renders the config summary and availability', () => {
+    const body = homeMarkdown();
+    expect(body).toContain(siteConfig.summary);
+    expect(body).toContain(siteConfig.availability);
+  });
+
+  test('homeMarkdown lists every work entry from work-data', () => {
+    const body = homeMarkdown();
+    for (const entry of workEntriesData) {
+      expect(body).toContain(entry.name);
+      expect(body).toContain(entry.summary);
+    }
+  });
+
+  test('every trust page path is a known path', () => {
+    for (const page of siteConfig.trustPages) {
+      expect(isKnownPath(page.path)).toBe(true);
+    }
   });
 });

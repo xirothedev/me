@@ -17,7 +17,7 @@ export function buildPersonSchema() {
     worksFor: {
       '@type': 'Organization',
       name: siteConfig.worksFor,
-      url: 'https://github.com/The-Resonance-Team',
+      url: siteConfig.worksForUrl,
     },
     alumniOf: {
       '@type': 'CollegeOrUniversity',

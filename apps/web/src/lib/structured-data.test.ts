@@ -8,7 +8,7 @@ function homepageVisibleText(): string {
   const files = [
     '../../content/home/bio-default.mdx',
     '../../content/home/bio-long.mdx',
-    '../../src/content/work-catalog.ts',
+    '../../src/content/work-data.ts',
     '../../src/app/page.tsx',
   ];
   return files
@@ -72,5 +72,14 @@ describe('siteTitle', () => {
   test('pairs the brand name with the main product phrase', () => {
     expect(siteTitle).toContain(siteConfig.name);
     expect(siteTitle).toContain(siteConfig.jobTitle);
+  });
+});
+
+describe('buildPersonSchema worksFor', () => {
+  test('uses the worksForUrl from site-config', () => {
+    const person = buildPersonSchema() as unknown as {
+      worksFor?: { url?: unknown };
+    };
+    expect(person.worksFor?.url).toBe(siteConfig.worksForUrl);
   });
 });
