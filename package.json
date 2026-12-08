@@ -16,11 +16,11 @@
     "test": "bun run --cwd apps/web test"
   },
   "devDependencies": {
-    "dependency-cruiser": "^18.7.2",
+    "dependency-cruiser": "^18.9.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "3.9.6",
-    "turbo": "^2.11.10",
+    "lint-staged": "^17.6.3",
+    "prettier": "3.10.2",
+    "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
   "engines": {
