@@ -1,6 +1,7 @@
 {
   "name": "portfolio",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
@@ -13,15 +14,16 @@
     "check": "turbo run check",
     "prepare": "husky",
     "start": "bun run --cwd apps/web start",
-    "test": "bun run --cwd apps/web test"
+    "test": "bun run --cwd apps/web test",
+    "clean": "rm -rf .turbo node_modules apps/web/.next apps/web/node_modules packages/*/node_modules"
   },
   "devDependencies": {
-    "dependency-cruiser": "^18.7.2",
+    "dependency-cruiser": "^18.9.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "3.9.6",
-    "turbo": "^2.11.10",
-    "typescript": "7.0.2"
+    "lint-staged": "^17.7.0",
+    "prettier": "3.10.3",
+    "turbo": "^2.11.17",
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=24"
@@ -29,7 +31,7 @@
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.4"
+      "version": "1.5.0"
     }
   },
   "workspaces": [

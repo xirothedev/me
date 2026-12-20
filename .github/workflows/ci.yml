@@ -17,6 +17,7 @@ permissions:
 env:
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
   TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+  TURBO_UI: '0'
 
 jobs:
   changes:
@@ -59,8 +60,6 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run lint
-        env:
-          TURBO_UI: '0'
 
   typecheck:
     name: Typecheck
@@ -70,15 +69,22 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - name: Generate Next.js types
         run: cd apps/web && bunx next typegen
-      - run: bun run check
-        env:
-          TURBO_UI: '0'
+      - run: bun run check ${{ github.event_name == 'pull_request' && '--affected' || '' }} --continue=dependencies-successful --summarize
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: turbo-runs-typecheck
+          path: .turbo/runs
+          retention-days: 7
+          if-no-files-found: ignore
 
   test:
     name: Test
@@ -93,8 +99,6 @@ jobs:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
       - run: bun run test
-        env:
-          TURBO_UI: '0'
 
   build:
     name: Build
@@ -104,13 +108,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - run: bun run build
+      - run: bun run build ${{ github.event_name == 'pull_request' && '--affected' || '' }} --continue=dependencies-successful --summarize
         env:
-          TURBO_UI: '0'
           CI: 'true'
       - name: Bundle size check
         run: |
@@ -121,3 +126,10 @@ jobs:
             echo "Bundle size exceeds limit"
             exit 1
           fi
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: turbo-runs-build
+          path: .turbo/runs
+          retention-days: 7
+          if-no-files-found: ignore
