@@ -15,6 +15,7 @@ permissions:
 env:
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
   TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+  TURBO_UI: '0'
 
 jobs:
   force-gate:
@@ -27,6 +28,4 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - run: bunx turbo run lint typecheck --force
-        env:
-          TURBO_UI: '0'
+      - run: bunx turbo run lint check-types --force --continue=dependencies-successful --summarize
