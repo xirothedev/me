@@ -6,13 +6,10 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
-  group: preview-deploy-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-  pull-requests: write
-  id-token: write
+permissions: {}
 
 jobs:
   deploy:
@@ -20,12 +17,23 @@ jobs:
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: oven-sh/setup-bun@v2.2.0
         with:
           bun-version-file: package.json
-      - run: bun install --frozen-lockfile
+      - name: Restore Bun install cache
+        uses: actions/cache@v6.1.0
+        continue-on-error: true
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-${{ runner.arch }}-
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
       - name: Pull Vercel environment
