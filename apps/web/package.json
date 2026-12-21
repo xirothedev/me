@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start --experimental-new-server",
+    "dev": "bun --bun next dev",
+    "build": "bun --bun next build",
+    "start": "bun --bun next start --experimental-new-server",
     "hero:build": "bash scripts/build-hero.sh",
     "og:build": "bash scripts/build-og.sh",
     "favicon:build": "bash scripts/build-favicon.sh",
