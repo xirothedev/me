@@ -6,7 +6,6 @@
   "cacheMaxSize": "10GB",
   "futureFlags": {
     "errorsOnlyShowHash": true,
-    "githubActionsRemoteBaseRefFallback": true
   },
   "tasks": {
     "build": {
