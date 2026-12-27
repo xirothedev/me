@@ -5,9 +5,6 @@ on:
     - cron: '0 3 * * 1'
   workflow_dispatch:
 
-concurrency:
-  group: force-gate
-  cancel-in-progress: false
 
 permissions: {}
 
@@ -15,6 +12,10 @@ env:
   TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
   TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
   TURBO_UI: '0'
+
+concurrency:
+  group: force-gate
+  cancel-in-progress: false
 
 jobs:
   force-gate:
