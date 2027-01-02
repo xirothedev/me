@@ -31,11 +31,17 @@ import Hospital, { meta as hospitalMeta } from '@content/pages/hospital.mdx';
 import About, { meta as aboutMeta } from '@content/pages/about.mdx';
 import Contact, { meta as contactMeta } from '@content/pages/contact.mdx';
 import Privacy, { meta as privacyMeta } from '@content/pages/privacy.mdx';
+import { meta as raptorMeta } from '@content/raptor-3/meta';
 import { contentMetaSchema, type ContentMeta } from './schema';
 
-export interface PageEntry {
+export interface ListEntry {
   slug: string;
   meta: ContentMeta;
+  /** Too large to fetch ahead for readers who only see the link. */
+  heavy?: true;
+}
+
+export interface PageEntry extends ListEntry {
   Content: ComponentType;
 }
 
@@ -98,6 +104,12 @@ const SOURCES: PageSource[] = [
   { slug: 'privacy', meta: privacyMeta, Content: Privacy },
 ];
 
+/**
+ * Blogs with a route and a layout of their own. They are listed with the other Blogs, and their
+ * code stays out of the Article route.
+ */
+const ARTIFACTS = [{ slug: 'raptor-3', meta: raptorMeta }];
+
 function parsePageEntry(source: PageSource): PageEntry {
   return {
     slug: source.slug,
@@ -107,18 +119,25 @@ function parsePageEntry(source: PageSource): PageEntry {
 }
 
 const entries = SOURCES.map(parsePageEntry);
+const artifacts = ARTIFACTS.map(({ slug, meta }): ListEntry => ({
+  slug,
+  meta: contentMetaSchema.parse(meta),
+  heavy: true,
+}));
 const entriesBySlug = new Map(entries.map((entry) => [entry.slug, entry]));
 
 function byNoteOrder(left: PageEntry, right: PageEntry): number {
   return (left.meta.order ?? 0) - (right.meta.order ?? 0);
 }
 
-function byBlogDateDesc(left: PageEntry, right: PageEntry): number {
+function byBlogDateDesc(left: ListEntry, right: ListEntry): number {
   return (right.meta.date ?? '').localeCompare(left.meta.date ?? '');
 }
 
 export const notes = entries.filter((entry) => entry.meta.kind === 'note').sort(byNoteOrder);
-export const blogs = entries.filter((entry) => entry.meta.kind === 'blog').sort(byBlogDateDesc);
+export const blogs: ListEntry[] = [...artifacts, ...entries]
+  .filter((entry) => entry.meta.kind === 'blog')
+  .sort(byBlogDateDesc);
 export const pages = entries.filter((entry) => entry.meta.kind === 'page');
 export const pageSlugs = entries.map((entry) => entry.slug);
 

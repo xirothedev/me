@@ -81,6 +81,16 @@ The Home hero is one WebP drawn as an SVG scene. A **plane** is a full-canvas co
 
 The 1200×630 social card is a crop of the supplied landscape art with one linear scrim from the vertical middle to the bottom edge. It shows `@xirothedev`, a hairline rule, and the tagline. The text is baked in, so rebuild with `bun run --cwd apps/web og:build` after a copy change. The card is a static JPEG at `src/app/opengraph-image.jpg`; `opengraph-image.alt.txt` carries the alt text.
 
+### Artifact
+
+An Artifact is a Blog with one interactive picture behind the whole Page. `/raptor-3` is the only one. It keeps the tokens, both type faces, the author line and the site footer, and it lives in its own route group, `src/app/(artifact)`, so no other Page loads its code.
+
+- All of its CSS sits under `.raptor` in `components/raptor/raptor.css`. Nothing in it changes another Page.
+- The picture is an illustration, so it may use raw colors, like the hero. It has a light and a dark tone, and the words on top of it follow. This is not a dark mode: text to read at length stays ink on canvas.
+- On portrait screens the words of a Chapter stand on a soft edge over the picture. It is the one gradient on the site, and it is there so that the words stay readable.
+- The picture follows the scroll position. Scrolling itself is native: no smoothing and no snapping.
+- Without WebGL, or when the model does not load, each Chapter shows a still picture, and a notice gives the reason.
+
 ## 4. Icon vocabulary
 
 All functional icons come from `@repo/ui`:
@@ -91,7 +101,7 @@ import { ICON, Icon } from "@repo/ui";
 <Icon icon={ICON.play} label="Play" />;
 ```
 
-Keys: `play`, `pause`, `external`, `bot`, `dice`. No inline SVG, no Unicode glyphs, no icon package imports in app code. Decorative brand marks use the favicon or an image, not an icon. The favicon is a crop of the supplied illustration.
+Keys: `play`, `pause`, `external`, `bot`, `dice`, `previous`, `next`, `plus`, `minus`. No inline SVG, no Unicode glyphs, no icon package imports in app code. Decorative brand marks use the favicon or an image, not an icon. The favicon is a crop of the supplied illustration.
 
 ## 5. Responsive rules
 

@@ -10,7 +10,8 @@ The reading layout is inspired by [Lee Robinson](https://leerob.com). The footer
 
 - **Home** — work, two bio lengths, Notes, Blogs, and the Nha Trang hero illustration.
 - **10 Notes** — undated pieces on production, AI, repositories, docs, tools, and community.
-- **8 Blogs** — dated pieces on TaxEasy, Ecopick, OCR, Prisma 7, code review, and the team.
+- **9 Blogs** — dated pieces on TaxEasy, Ecopick, OCR, Prisma 7, code review, and the team, and the Artifact below.
+- **`/raptor-3`** — “Raptor 3, Cut Open,” an Artifact: a 3D model of the engine to turn, cut, and take apart, with sourced notes on 99 components.
 - **`/hospital`** — the Hospital AI Assistant case study.
 - **`/bookmarks`** — links from GitHub stars and daily tools. It links to the hidden Lab.
 - **`/lab`** — the Tuner, a token-cost estimator, and a WCAG contrast checker. `noindex`.
@@ -24,6 +25,7 @@ The old clone routes redirect: `/tabs` → `/lab`, `/tabs/:slug` → `/lab`, `/b
 - Tailwind CSS v4 with `@theme` tokens
 - MDX for Notes and Blogs, JSON for Bookmarks
 - `next/image`, `next/og`
+- Three.js for `/raptor-3` only, loaded after the text
 - Bun 1.4 tests
 - `@repo/ui` for the icon vocabulary
 
@@ -55,7 +57,7 @@ apps/web/
   scripts/              asset build scripts
   public/               avatar, favicon, bookmark icons
   src/app/              routes, metadata, sitemap, robots, OG image
-  src/components/       site, home, content, figures, lab
+  src/components/       site, home, content, figures, lab, raptor
   src/content/          schema and route registry
   src/lib/              site config and formatting
 packages/ui/            Icon + ICON entry point
@@ -78,6 +80,7 @@ export const meta = {
 - `kind`: `note`, `blog`, or `page`.
 - Notes carry `order`. Blogs carry `date` (`YYYY-MM`).
 - `src/content/registry.ts` is the single route source for Notes, Blogs, and other pages.
+- An Artifact has a route of its own under `src/app/(artifact)`. `src/content/registry.ts` lists it with the Blogs, and its content is in `content/raptor-3/`.
 - `src/content/work-catalog.ts` is the single source for Work pages and Home Work entries.
 - `src/lib/site-config.ts` holds the identity, social links, and the design credit.
 

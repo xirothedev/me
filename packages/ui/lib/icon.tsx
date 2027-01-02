@@ -1,4 +1,15 @@
-import { ArrowUpRight, Bot, Dices, Pause, Play, type LucideIcon } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Bot,
+  ChevronLeft,
+  ChevronRight,
+  Dices,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  type LucideIcon,
+} from 'lucide-react';
 
 export const ICON = {
   play: Play,
@@ -6,6 +17,10 @@ export const ICON = {
   external: ArrowUpRight,
   bot: Bot,
   dice: Dices,
+  previous: ChevronLeft,
+  next: ChevronRight,
+  plus: Plus,
+  minus: Minus,
 } as const satisfies Record<string, LucideIcon>;
 
 const SIZES = {

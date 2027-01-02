@@ -385,7 +385,7 @@
 
 @layer utilities {
   @media (min-width: 68.75rem) {
-    body:has(.home-visual) .site-footer {
+    body:has(.home-visual, .raptor) .site-footer {
       width: 100%;
       max-width: min(100cqi, 93.75rem);
       margin-inline: auto;

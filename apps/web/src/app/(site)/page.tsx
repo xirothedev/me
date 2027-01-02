@@ -68,6 +68,7 @@ export default function Home() {
                   <Link
                     key={blog.slug}
                     href={`/${blog.slug}`}
+                    prefetch={blog.heavy ? false : undefined}
                     className="border-line text-ink grid grid-cols-1 items-baseline gap-[0.15rem] border-b py-[0.72em] no-underline sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5"
                   >
                     <span>{blog.meta.label ?? blog.meta.title}</span>
