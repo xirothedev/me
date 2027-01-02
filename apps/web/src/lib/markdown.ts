@@ -38,6 +38,7 @@ export const KNOWN_PATHS = [
   '/code-review',
   '/prisma-7',
   '/the-resonance-team',
+  '/raptor-3',
   '/work/taxeasy',
   '/work/ecopick',
   '/work/xadaoxa',

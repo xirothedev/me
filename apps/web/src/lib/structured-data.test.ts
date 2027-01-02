@@ -9,7 +9,7 @@ function homepageVisibleText(): string {
     '../../content/home/bio-default.mdx',
     '../../content/home/bio-long.mdx',
     '../../src/content/work-data.ts',
-    '../../src/app/page.tsx',
+    '../../src/app/(site)/page.tsx',
   ];
   return files
     .map((file) => readFileSync(join(import.meta.dir, file), 'utf8'))

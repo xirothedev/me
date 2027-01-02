@@ -166,10 +166,16 @@ jobs:
           CI: 'true'
       - name: Check bundle size
         run: |
-          size=$(du -sb apps/web/.next/static | cut -f1)
+          static=apps/web/.next/static
+          # The 3D code of /raptor-3 is loaded by that Page alone, so it has a limit of its own.
+          scene_files=$(grep -rl --include='*.js' WebGLRenderer "$static")
+          scene=$(echo "$scene_files" | xargs cat | wc -c)
+          scene_limit=$((800 * 1024))
+          size=$(($(du -sb "$static" | cut -f1) - scene))
           limit=$((1536 * 1024))
-          echo "Static bundle size: $size bytes (limit $limit)"
-          if [ "$size" -gt "$limit" ]; then
+          echo "3D code: $scene bytes (limit $scene_limit)"
+          echo "Everything else: $size bytes (limit $limit)"
+          if [ "$size" -gt "$limit" ] || [ "$scene" -gt "$scene_limit" ]; then
             echo "Bundle size exceeds limit"
             exit 1
           fi

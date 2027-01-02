@@ -36,6 +36,22 @@ _Avoid_: Post, entry, article
 The reading layout shared by a Note or Blog: title, author line, body, and margin notes.
 _Avoid_: Post, entry, document
 
+**Artifact**:
+A Blog told through one interactive picture that fills the window, with a layout of its own instead of the Article layout. The current Artifact is Raptor 3.
+_Avoid_: Microsite, demo, experience, landing page
+
+**Chapter**:
+One screen of an Artifact's story: a short text and the picture that goes with it.
+_Avoid_: Slide, section, step
+
+**Assembly**:
+One of the 18 groups of the Raptor 3 model. Each has an entry in the component notes.
+_Avoid_: Part, module, group
+
+**Component**:
+One piece inside an Assembly, with a note that says what it does and what is known about it.
+_Avoid_: Subpart, element
+
 **Special page**:
 A Page with a layout of its own instead of the Article layout. The Special pages are Home, Hospital, Bookmarks, and Lab.
 _Avoid_: Custom page, microsite, one-off

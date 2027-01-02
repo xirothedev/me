@@ -24,6 +24,12 @@ The favicon uses the supplied illustration at `apps/web/assets/brand/favicon-sou
 
 The site does not ship Lee Robinson’s other photographs, painting, or written content. Bookmark icons are favicons from the linked sites, used at 16 px.
 
+## Raptor 3 model
+
+The engine model, its surfaces and its still pictures in `apps/web/public/media/raptor-3/` are original work made for this site. Public photos were used to look at and compare, and none of them is in the repository. The shapes inside the engine are estimates. SpaceX has not published drawings.
+
+The Page is an independent learning project with no connection to SpaceX. “Raptor” and “SpaceX” name the subject only. Sources are listed on the Page and in `apps/web/content/raptor-3/sources.ts`.
+
 ## Hospital case study
 
 The Hospital page anonymizes the client as “a provincial general hospital in Phú Thọ.” It contains no hospital name, patient data, internal screenshots, or private repository code. Keep it that way.

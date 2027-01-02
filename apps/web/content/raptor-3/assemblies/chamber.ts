@@ -1,0 +1,118 @@
+import { CUT_AZIMUTH, type Assembly } from '../types';
+
+export const chamber: Assembly = {
+  id: 'chamber',
+  name: 'Main combustion chamber and throat',
+  short: 'Where the gas burns out and reaches Mach 1',
+  role: [
+    'Holds the burning gas at very high pressure and takes it through the throat, where the flow reaches exactly Mach 1.',
+  ],
+  how: [
+    'High chamber pressure allows a small throat, so the engine is compact for its thrust.',
+    'Heat flux peaks at the throat. The inner wall is thin copper with milled channels. CH₄ flows in the channels and carries the heat away. A superalloy jacket outside takes the pressure.',
+  ],
+  cycle: {
+    from: 'Main injector',
+    here: 'Main chamber',
+    to: 'Nozzle',
+    text: 'The pressure here sets the pressure that every assembly upstream has to reach.',
+  },
+  facts: [
+    {
+      label: 'Chamber pressure in test',
+      value: '350 bar',
+      note: 'Musk, May 13, 2023, Raptor 3 on the test stand',
+      source: 'supercharged',
+      kind: 'official',
+    },
+    {
+      label: 'Chamber pressure in service',
+      value: '300 to 350 bar',
+      note: 'Outside estimate, July 2026',
+      source: 'nbf',
+      kind: 'estimate',
+    },
+    {
+      label: 'Flame temperature, CH₄ with oxygen',
+      value: '≈ 3,500 K',
+      note: 'Typical value in simulations',
+      source: 'zhukov',
+      kind: 'general',
+    },
+  ],
+  model:
+    'The outline follows photos. Throat diameter, copper thickness and channel width are estimates.',
+  sources: [
+    'musk-copper',
+    'musk-green-flame',
+    'grcop',
+    'supercharged',
+    'zhukov',
+    'dodd-film',
+    'photos',
+  ],
+  explode: [0, 0, 0],
+  view: { az: CUT_AZIMUTH, el: 4, cut: 1 },
+  components: [
+    {
+      id: 'upper-flange',
+      name: 'Upper flange',
+      basis: 'photo',
+      text: 'Joins the chamber to the hot gas manifold. If production engines weld this joint, the flange is gone. Public photos are not clear enough to tell.',
+      out: [0, 0.3, 0],
+    },
+    {
+      id: 'upper-coolant-manifold',
+      name: 'Upper coolant manifold',
+      basis: 'photo',
+      text: 'Gathers the CH₄ at the upper end of the chamber cooling channels.',
+      out: [0, 0.22, 0],
+    },
+    {
+      id: 'chamber-jacket',
+      name: 'Chamber jacket',
+      basis: 'photo',
+      text: 'The pressure jacket around the cylindrical part. Musk said the Raptor jacket is Inconel all the way down.',
+      sources: ['musk-copper'],
+      out: [0, 0.13, 0],
+    },
+    {
+      id: 'auxiliary-throat-manifold',
+      name: 'Auxiliary throat manifold',
+      basis: 'community',
+      text: 'A small ring just above the throat. Tim Dodd described an auxiliary manifold that feeds film cooling at the Raptor 2 throat, and asked whether Raptor 3 removed it. SpaceX has not answered.',
+      sources: ['dodd-film'],
+      out: [0, 0.05, 0],
+    },
+    {
+      id: 'throat-jacket',
+      name: 'Throat jacket',
+      basis: 'photo',
+      text: 'The narrowest part. The raised arrows on the jacket are visible in photos.',
+      out: [0, -0.03, 0],
+    },
+    {
+      id: 'coolant-inlet-manifold',
+      name: 'Coolant inlet manifold',
+      basis: 'photo',
+      text: 'The large ring that takes high-pressure CH₄ and splits it into the cooling channels. In the model the flow goes two ways: up the chamber and down the nozzle.',
+      out: [0, -0.14, 0],
+    },
+    {
+      id: 'copper-liner-with-cooling-channels',
+      name: 'Copper liner with cooling channels',
+      basis: 'published',
+      text: 'The layer that touches the flame. In 2019 Musk said Raptor uses milled copper channels. In November 2026 he explained the green flame on the Flight 15 booster, which flew Raptor 3, as burning copper from the cooling circuit. See Materials.',
+      inside: true,
+      sources: ['musk-copper', 'musk-green-flame', 'grcop'],
+      out: [0.46, 0.06, 0],
+    },
+    {
+      id: 'instrumentation-ports',
+      name: 'Instrumentation ports',
+      basis: 'photo',
+      text: 'Small plugs with a yellow ring on the manifolds.',
+      out: [-0.26, 0.02, 0.1],
+    },
+  ],
+};
